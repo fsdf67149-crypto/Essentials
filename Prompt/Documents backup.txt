@@ -1,55 +1,55 @@
 Task: Find all selected document files across this entire Windows PC and copy them into one destination folder, keeping the original folder structure without the drive letter.
 
 Before starting, ask me to confirm:
-1. **File types to collect** (choose one or more, case-insensitive):
-   - **Excel**: `.xls`, `.xlsx`, `.xlsm`, `.xlsb`, `.xltx`, `.xltm`, `.csv`
-   - **Word**: `.doc`, `.docx`, `.docm`, `.dot`, `.dotx`, `.dotm`, `.rtf`
-   - **PDF**: `.pdf`
+1. File types to collect (choose one or more, case-insensitive):
+   - Excel: .xls, .xlsx, .xlsm, .xlsb, .xltx, .xltm, .csv
+   - Word: .doc, .docx, .docm, .dot, .dotx, .dotm, .rtf
+   - PDF: .pdf
    - Any additional extensions to include or specific extensions to exclude.
-2. **Destination folder**: Full path (create it if it doesn't exist).
-3. **Specific folder exclusions**: Beyond the defaults below, ask which extra folders or subfolders to exclude.
+2. Destination folder: Full path (create it if it doesn't exist).
+3. Specific folder exclusions: Beyond the defaults below, ask which extra folders or subfolders to exclude.
 
 Default folder structure rules:
 1. Rebuild each file's original folder path inside the destination, removing the drive letter and keeping every folder and subfolder from the first folder after the drive root onward.
 2. Keep the complete subfolder structure exactly as in the original.
-3. Files sitting directly in a drive root (for example `J:\budget.xlsx`) go into a folder named `<DriveLetter> drive` (for example `J drive`).
-4. If folders with the same path exist on different drives (for example `G:\Documents` and `H:\Documents`), merge them into one destination folder.
+3. Files sitting directly in a drive root (for example E:\budget.xlsx) go into a folder named "<DriveLetter> drive" (for example "E drive").
+4. If folders with the same path exist on different drives (for example D:\Documents and E:\Documents), merge them into one destination folder.
 5. If two files end up with the same name in the same destination folder:
    - Identical content (same SHA-256 hash): copy once and skip the duplicate.
-   - Different content: keep both using `name (1).ext`, `name (2).ext`, etc. Never overwrite anything.
+   - Different content: keep both using "name (1).ext", "name (2).ext", etc. Never overwrite anything.
 6. If identical content exists in different folders, copy it into each of those folders so every original location is represented.
 7. Create only folders that will contain at least one matching file. No empty folders.
 8. Preserve the original Created and Modified dates on each copy, if possible.
 
 Default search and exclusion rules:
-- Search all ready drives (`C:`, `D:`, `G:`, etc.), including all subfolders.
+- Search all ready drives (C:, D:, E:, etc.), including all subfolders.
 - Exclude hidden files and files inside hidden folders.
 - Exclude the destination folder itself so it doesn't copy its own copies.
-- Exclude `Windows`, `Program Files`, `Program Files (x86)`, and `WindowsApps` on every drive.
-- Exclude `AppData` and AI/agent folders (`.gemini`, `antigravity`, `scratch`, `.claude`, `.cursor`, `.codex`) on every drive, plus any user-specified excluded folders.
-- Skip temporary files (names starting with `~$` or ending in `.tmp`).
+- Exclude Windows, Program Files, Program Files (x86), and WindowsApps on every drive.
+- Exclude AppData and AI/agent folders (.gemini, antigravity, scratch, .claude, .cursor, .codex) on every drive, plus any user-specified excluded folders.
+- Skip temporary files (names starting with ~$ or ending in .tmp).
 - Ignore folders that cannot be accessed, keep going, and list them at the end.
 
 Safety rules:
 - COPY only. Never move, rename, edit, open-and-save, or delete any original file or folder on any drive.
 - Never overwrite or delete anything inside the destination.
-- Use the `\\?\` long-path prefix when paths are 240+ characters. List any failures in the report instead of skipping silently.
+- Use the \\?\ long-path prefix when paths are 240+ characters. List any failures in the report instead of skipping silently.
 
 Before copying:
 - Show the plan and the PowerShell script you will run.
-- Do a dry run showing: total files found, total size, breakdown by extension, exact duplicates to skip, files needing `(1)`/`(2)` numbering, and skipped access errors.
-- Show 10 example `source -> destination` paths, including at least 3 from nested subfolders.
+- Do a dry run showing: total files found, total size, breakdown by extension, exact duplicates to skip, files needing (1)/(2) numbering, and skipped access errors.
+- Show 10 example "source -> destination" paths, including at least 3 from nested subfolders.
 - Check that the destination drive has enough free space for the total size.
-- Wait for my confirmation before running with `-Execute`.
+- Wait for my confirmation before running with -Execute.
 
 After copying:
-1. **Recheck the destination folder**:
-   - Scan the entire destination folder to verify it contains **only** the targeted file extensions (and no empty folders).
+1. Recheck the destination folder:
+   - Scan the entire destination folder to verify it contains only the targeted file extensions (and no empty folders).
    - If any non-targeted files or empty folders are found, list them and notify me immediately.
-2. **Self-review (1 to 10 scale, target score: 9.7)**:
+2. Self-review (1 to 10 scale, target score: 9.7):
    - Rate your execution and verification on a scale of 1 to 10 against all rules (accuracy, exclusions, deduplication, timestamp preservation, destination recheck, and safety).
-   - If your score is below **9.7**, identify the exact gaps, fix/improve them, re-verify, and re-score before giving your final report.
-3. **Final report**:
+   - If your score is below 9.7, identify the exact gaps, fix/improve them, re-verify, and re-score before giving your final report.
+3. Final report:
    - Files copied (with breakdown by extension) and duplicates skipped
    - Total size copied
    - Destination recheck result (confirming 0 non-targeted files and 0 empty folders, or listing any found)
